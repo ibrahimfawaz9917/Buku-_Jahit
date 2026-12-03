@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bukujahit.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.bukujahit.app"
+        minSdk 26
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv("BUILD_NUMBER") ?: "1")
+        versionName "1.0." + (System.getenv("BUILD_NUMBER") ?: "0")
+    }
+
+    // Kunci tetap supaya setiap versi baru bisa dipasang di atas versi lama
+    // tanpa menghapus aplikasi (data ukuran tidak hilang).
+    signingConfigs {
+        app {
+            storeFile file("bukujahit.keystore")
+            storePassword "bukujahit"
+            keyAlias "bukujahit"
+            keyPassword "bukujahit"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.app
+        }
+        debug {
+            signingConfig signingConfigs.app
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+}
